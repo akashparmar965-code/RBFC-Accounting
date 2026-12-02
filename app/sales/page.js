@@ -78,7 +78,7 @@ export default function SalesPage() {
         supabase.from("store_name_mappings").select("*"),
       ]);
       if (smError) throw new Error("Could not load Store Master: " + smError.message);
-      const storeNameMap = buildStoreNameMap(mapError ? [] : storeMappings || []);
+      const storeNameMap = buildStoreNameMap(mapError ? [] : storeMappings || [], storeMaster);
 
       const buffer = await file.arrayBuffer();
       const rawRows = parseSalesWorkbook(buffer);

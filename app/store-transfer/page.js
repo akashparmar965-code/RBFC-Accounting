@@ -124,7 +124,7 @@ export default function StoreTransferPage() {
         }
       }
 
-      const storeNameMap = buildStoreNameMap(storeNameMappings || []);
+      const storeNameMap = buildStoreNameMap(storeNameMappings || [], storeMaster);
       const mappedFrom = remapStoreNamesInRows(rawRows, "From", storeNameMap);
       const mappedRows = remapStoreNamesInRows(mappedFrom, "To", storeNameMap);
 

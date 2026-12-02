@@ -153,13 +153,13 @@ export default function InventoryPage() {
   useEffect(() => {
     if (!session) return;
     const supabase = createClient();
-    supabase
-      .from("store_name_mappings")
-      .select("*")
-      .then(({ data, error }) => {
-        if (error) return;
-        setStoreNameMap(buildStoreNameMap(data || []));
-      });
+    Promise.all([
+      supabase.from("store_name_mappings").select("*"),
+      supabase.from("stores").select("*"),
+    ]).then(([mappings, stores]) => {
+      if (stores.error) return;
+      setStoreNameMap(buildStoreNameMap(mappings.data || [], stores.data || []));
+    });
   }, [session]);
 
   const processOpeningFile = useCallback(async (file) => {
