@@ -212,7 +212,7 @@ export default function ChecklistPage() {
                 <table style={styles.table}>
                   <thead>
                     <tr>
-                      <th style={{ ...styles.th, textAlign: "left", minWidth: 200 }}>Item</th>
+                      <th style={{ ...styles.th, ...styles.frozenCol, textAlign: "left", minWidth: 200 }}>Item</th>
                       {MONTHS.map((m) => (
                         <th key={m.key} style={styles.th}>
                           {m.label}
@@ -223,8 +223,8 @@ export default function ChecklistPage() {
                   </thead>
                   <tbody>
                     {sectionItems.map((item) => (
-                      <tr key={item.id} style={styles.tr}>
-                        <td style={{ ...styles.td, textAlign: "left" }}>
+                      <tr key={item.id}>
+                        <td style={{ ...styles.td, ...styles.frozenCol, textAlign: "left" }}>
                           {editingItemId === item.id ? (
                             <input
                               autoFocus
@@ -362,7 +362,8 @@ const styles = {
     color: "var(--ink-soft)",
   },
   shell: { display: "flex", minHeight: "100vh" },
-  main: { flex: 1, padding: "36px 44px", maxWidth: 1300 },
+  // minWidth 0 keeps sideways scrolling inside each table, not the whole page
+  main: { flex: 1, minWidth: 0, padding: "36px 44px", maxWidth: 1300 },
   topRow: {
     display: "flex",
     justifyContent: "space-between",
@@ -407,7 +408,15 @@ const styles = {
     borderBottom: "1px solid var(--line)",
   },
   tableWrap: { overflow: "auto" },
-  table: { width: "100%", borderCollapse: "collapse", fontSize: 12.5 },
+  // "separate": sticky cells don't paint reliably in a collapsed-border table
+  table: { width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 12.5 },
+  frozenCol: {
+    position: "sticky",
+    left: 0,
+    zIndex: 1,
+    background: "var(--panel)",
+    borderRight: "1px solid var(--line)",
+  },
   th: {
     textAlign: "center",
     padding: "9px 10px",
@@ -419,8 +428,8 @@ const styles = {
     letterSpacing: "0.04em",
     whiteSpace: "nowrap",
   },
-  tr: { borderBottom: "1px solid var(--line)" },
   td: {
+    borderBottom: "1px solid var(--line)",
     padding: "8px 10px",
     fontSize: 12.5,
     textAlign: "center",
@@ -498,10 +507,9 @@ const styles = {
     background: "var(--field)",
     color: "var(--ink)",
   },
-  addRow: { display: "flex", gap: 10, padding: "6px 0" },
+  addRow: { display: "flex", gap: 10, padding: "6px 0", position: "sticky", left: 10, width: "max-content" },
   addInput: {
-    flex: 1,
-    maxWidth: 320,
+    width: 320,
     padding: "8px 10px",
     borderRadius: 6,
     border: "1px solid var(--line)",
